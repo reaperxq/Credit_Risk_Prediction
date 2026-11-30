@@ -9,8 +9,8 @@ from sklearn.dummy import DummyClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score, ConfusionMatrixDisplay
-from catboost import CatBoostClassifier
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score, ConfusionMatrixDisplay, confusion_matrix
+from compat import CatModel
 import joblib
 
 root = Path(__file__).resolve().parent
@@ -41,7 +41,7 @@ y = df.target
 xt,xv,yt,yv = train_test_split(x,y,test_size=.2,random_state=42,stratify=y)
 num = x.select_dtypes(include='number').columns.tolist()
 cat = x.select_dtypes(exclude='number').columns.tolist()
-models = {'Baseline':DummyClassifier(strategy='most_frequent'),'Logistic Regression':LogisticRegression(max_iter=1000,class_weight='balanced'),'Decision Tree':DecisionTreeClassifier(max_depth=5,class_weight='balanced',random_state=42),'Random Forest':RandomForestClassifier(n_estimators=200,class_weight='balanced',random_state=42),'CatBoost':CatBoostClassifier(iterations=200,depth=5,verbose=False,random_seed=42,thread_count=2,auto_class_weights='Balanced',allow_writing_files=False)}
+models = {'Baseline':DummyClassifier(strategy='most_frequent'),'Logistic Regression':LogisticRegression(max_iter=1000,class_weight='balanced'),'Decision Tree':DecisionTreeClassifier(max_depth=5,class_weight='balanced',random_state=42),'Random Forest':RandomForestClassifier(n_estimators=200,class_weight='balanced',random_state=42),'CatBoost':CatModel()}
 rows = []
 cv = StratifiedKFold(5,shuffle=True,random_state=42)
 for name,m in models.items():
@@ -51,14 +51,14 @@ for name,m in models.items():
     pipe.fit(xt,yt)
     pred = pipe.predict(xv)
     prob = pipe.predict_proba(xv)[:,1]
-    rows.append([name,score,accuracy_score(yv,pred),precision_score(yv,pred,zero_division=0),recall_score(yv,pred,zero_division=0),f1_score(yv,pred,zero_division=0),roc_auc_score(yv,prob)])
+    rows.append([name,score,accuracy_score(yv,pred),precision_score(yv,pred,zero_division=0),recall_score(yv,pred,zero_division=0),f1_score(yv,pred,zero_division=0),roc_auc_score(yv,prob), int(confusion_matrix(yv,pred)[0,1]+5*confusion_matrix(yv,pred)[1,0])])
     ConfusionMatrixDisplay.from_predictions(yv,pred,display_labels=['Good','Bad'])
     plt.title(name)
     plt.tight_layout()
     plt.savefig(out / (name.replace(' ','_')+'.png'))
     plt.close()
     joblib.dump(pipe,out / (name.replace(' ','_')+'.joblib'))
-res = pd.DataFrame(rows,columns=['Model','CV F1','Accuracy','Precision','Recall','F1','ROC AUC'])
+res = pd.DataFrame(rows,columns=['Model','CV F1','Accuracy','Precision','Recall','F1','ROC AUC','Error cost'])
 res.to_csv(out / 'model_comparison.csv',index=False)
 res.set_index('Model')[['Accuracy','Recall','F1','ROC AUC']].plot.bar(figsize=(10,5))
 plt.ylim(0,1)

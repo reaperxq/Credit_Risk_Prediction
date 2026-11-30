@@ -1,3 +1,1 @@
-# Results
-
-Run python train.py to generate the actual metrics, graphs and model files. Results are pending execution on the real dataset.
+Results generated using the supplied dataset. CSV metrics, EDA plots, confusion matrices and fitted models are included. Error cost = FP + 5 × FN.
