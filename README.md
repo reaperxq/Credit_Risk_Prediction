@@ -55,10 +55,6 @@ https://github.com/reaperxq/Credit_Risk_Prediction/blob/results/Project_Report.p
 ## Demonstration video
 https://youtube.com/shorts/2uEDws6sxVo?si=561PADova1YdXiJc
 
-## Contributions and tools
-
-Starter implementation and documentation prepared with ChatGPT assistance. Confirm individual work and update the contribution table before submission.
-
 ## Files
 
 [Dataset documentation](dataset_README.md) | [Results notes](result.md) | [Experiment notebook](nootbook_experiment.ipynb) | [Links](links)
