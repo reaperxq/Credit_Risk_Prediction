@@ -19,7 +19,7 @@ Research paper: Dastile, Celik and Potsane (2020), Statistical and machine learn
 | SE24UMCS107 | Dataset and preprocessing |
 | SE24UMCS001 | EDA and visualisations |
 | SE24UMCS034 | Logistic Regression and Decision Tree |
-| SE24UMCS024 | Random Forest and CatBoost |
+| SE24UMCS023 | Random Forest and CatBoost |
 | SE24UMCS017 | Evaluation, demo and documentation |
 
 ## Execution
