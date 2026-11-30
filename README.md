@@ -53,8 +53,7 @@ See Project_Report.pdf. The report includes measured results.
 https://github.com/reaperxq/Credit_Risk_Prediction/blob/results/Project_Report.pdf
 
 ## Demonstration video
-
-Pending recording. Replace this line with the public video URL before submission.
+https://youtube.com/shorts/2uEDws6sxVo?si=561PADova1YdXiJc
 
 ## Contributions and tools
 
