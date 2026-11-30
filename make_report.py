@@ -41,7 +41,7 @@ p('Recall measures how many bad risk records are identified, while precision mea
 h('Demo and System')
 p('The Streamlit application displays metrics and predictions for selected historical records. Public repository and video links must be added after upload and recording.')
 h('Team Contributions (assigned)')
-for r,w in [('107','Dataset and preprocessing'),('001','EDA and visualisations'),('034','Logistic Regression and Decision Tree'),('024','Random Forest and CatBoost'),('017','Evaluation, demo and documentation')]:p('SE24UMCS'+r+': '+w)
+for r,w in [('107','Dataset and preprocessing'),('001','EDA and visualisations'),('034','Logistic Regression and Decision Tree'),('023','Random Forest and CatBoost'),('017','Evaluation, demo and documentation')]:p('SE24UMCS'+r+': '+w)
 p('Actual contributions must be confirmed. Starter code and documentation were prepared with ChatGPT assistance.')
 h('References')
 p('Hofmann (1994). Statlog German Credit Data. UCI Machine Learning Repository. Dastile, Celik and Potsane (2020). Applied Soft Computing, 91, 106263.')
