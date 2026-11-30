@@ -50,6 +50,7 @@ CatBoost has the highest training CV F1. Logistic Regression has the lowest test
 ## Report
 
 See Project_Report.pdf. The report includes measured results.
+https://github.com/reaperxq/Credit_Risk_Prediction/blob/results/Project_Report.pdf
 
 ## Demonstration video
 
