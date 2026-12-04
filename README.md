@@ -19,7 +19,7 @@ Research paper: Dastile, Celik and Potsane (2020), Statistical and machine learn
 | SE24UMCS107 | Dataset and preprocessing |
 | SE24UMCS001 | EDA and visualisations |
 | SE24UMCS034 | Logistic Regression and Decision Tree |
-| SE24UMCS024 | Random Forest and CatBoost |
+| SE24UMCS023 | Random Forest and CatBoost |
 | SE24UMCS017 | Evaluation, demo and documentation |
 
 ## Execution
@@ -50,14 +50,12 @@ CatBoost has the highest training CV F1. Logistic Regression has the lowest test
 ## Report
 
 See Project_Report.pdf. The report includes measured results.
+https://github.com/reaperxq/Credit_Risk_Prediction/blob/results/Project_Report.pdf
 
 ## Demonstration video
+https://youtu.be/VGtHFQ1T2Q8?si=knbT_uXZ4ClcPFKA
 
-Pending recording. Replace this line with the public video URL before submission.
-
-## Contributions and tools
-
-Starter implementation and documentation prepared with ChatGPT assistance. Confirm individual work and update the contribution table before submission.
+https://youtube.com/shorts/2uEDws6sxVo?si=561PADova1YdXiJc
 
 ## Files
 
